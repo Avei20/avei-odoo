@@ -75,7 +75,7 @@ RUN apt-get update && \
 ENV ODOO_VERSION=19.0
 ARG ODOO_RELEASE=20261215
 ARG ODOO_SHA=0142c785633d568d6e9739aac0f208a60da483d2
-RUN curl -o odoo.deb -sSL http://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb \
+RUN curl -o odoo.deb -fsSL https://nightly.odoo.com/${ODOO_VERSION}/nightly/deb/odoo_${ODOO_VERSION}.${ODOO_RELEASE}_all.deb \
     && echo "${ODOO_SHA} odoo.deb" | sha1sum -c - \
     && apt-get update \
     && apt-get -y install --no-install-recommends ./odoo.deb \
