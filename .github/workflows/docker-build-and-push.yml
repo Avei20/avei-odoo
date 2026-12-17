@@ -40,3 +40,27 @@ jobs:
           file: ./18.0/Dockerfile.custom
           push: true
           tags: ghcr.io/${{ env.repo_lower }}/18.0:latest
+
+      - name: Build and push Docker image for 19.0
+        uses: docker/build-push-action@v4
+        with:
+          context: ./19.0
+          file: ./19.0/Dockerfile.custom
+          push: true
+          tags: ghcr.io/${{ env.repo_lower }}/19.0:latest
+
+      - name: Build and push Docker image for 20.0
+        uses: docker/build-push-action@v4
+        with:
+          context: ./20.0
+          file: ./20.0/Dockerfile.custom
+          push: true
+          tags: ghcr.io/${{ env.repo_lower }}/20.0:latest
+
+      - name: Build and push Docker image for 16.0
+        uses: docker/build-push-action@v4
+        with:
+          context: ./16.0
+          file: ./16.0/Dockerfile
+          push: true
+          tags: ghcr.io/${{ env.repo_lower }}/16.0:latest
